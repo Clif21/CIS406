@@ -1,35 +1,43 @@
-package studentRegistration;
+package vacationDiary1;
 
 import java.util.Scanner;
 
-public class StudentRegistration {
+public class VacationDiary1 {
 
     public static void main(String[] args) {
 
         Scanner input = new Scanner(System.in);
 
-        // Ask for student's first name
-        System.out.print("Enter your first name: ");
-        String firstName = input.nextLine();
+        System.out.println("Vacation Diary");
+        System.out.println();
 
-        // Ask for student's last name
-        System.out.print("Enter your last name: ");
-        String lastName = input.nextLine();
+        // Get user input
+        System.out.print("Enter Date Vacation Started (mm/dd/yyyy): ");
+        String date = input.nextLine();
 
-        // Ask for birth year
-        System.out.print("Enter your birth year: ");
-        int birthYear = input.nextInt();
+        System.out.print("Enter City Visited: ");
+        String city = input.nextLine();
 
-        // Create full name
-        String fullName = firstName + " " + lastName;
+        System.out.print("Enter Country Visited: ");
+        String country = input.nextLine();
 
-        // Create temporary password
-        String password = firstName + "*" + birthYear;
+        System.out.print("Enter number of days: ");
+        int days = input.nextInt();
 
-        // Display registration information
-        System.out.println("\nWelcome, " + fullName + "!");
-        System.out.println("Your temporary password is: " + password);
-        System.out.println("Registration complete.");
+        input.nextLine(); // Clear the input buffer
+
+        System.out.print("Enter Mode of Travel (car, airplane, ship, train, bus): ");
+        String travel = input.nextLine();
+
+        // Display trip details
+        System.out.println();
+        System.out.println("Details of your trip:");
+        System.out.println("Date: " + date);
+        System.out.println("City: " + city);
+        System.out.println("Country: " + country);
+        System.out.println("Number of Days: " + days);
+        System.out.println("Traveled By: " + travel);
+        System.out.println("Bye!!!");
 
         input.close();
     }
