@@ -1,0 +1,34 @@
+import java.util.Scanner;
+
+public class TravelTimeCalculator {
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Welcome to the Travel Time Calculator");
+        System.out.println();
+
+        // Get user input
+        System.out.print("Enter miles: ");
+        int miles = input.nextInt();
+
+        System.out.print("Enter miles per hour: ");
+        int mph = input.nextInt();
+
+        // Calculate travel time
+        int hours = miles / mph;
+        int minutes = (miles % mph) * 60 / mph;
+
+        // Display results
+        System.out.println();
+        System.out.println("Estimated travel time");
+        System.out.println("---------------------");
+        System.out.println("Hours:  " + hours);
+        System.out.println("Minutes: " + minutes);
+        System.out.println();
+        System.out.println("Bye!!");
+
+        input.close();
+    }
+}
