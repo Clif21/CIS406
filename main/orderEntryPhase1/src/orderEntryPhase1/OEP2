@@ -1,0 +1,66 @@
+import java.util.Scanner;
+
+public class OrderEntryPart2 {
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Order Entry");
+        System.out.println();
+
+        // Get item information
+        System.out.print("Enter item number: ");
+        String itemNumber = input.nextLine();
+
+        System.out.print("Enter item description: ");
+        String description = input.nextLine();
+
+        System.out.print("Enter item price: ");
+        double itemPrice = input.nextDouble();
+
+        System.out.print("Enter quantity ordered: ");
+        int quantity = input.nextInt();
+
+        // Calculate gross amount
+        double grossAmount = itemPrice * quantity;
+
+        System.out.print("Enter tax percentage: ");
+        double taxPercent = input.nextDouble();
+
+        // Calculate tax amount
+        double taxAmount = grossAmount * taxPercent / 100;
+
+        System.out.print("Enter discount percent: ");
+        double discountPercent = input.nextDouble();
+
+        // Calculate discount amount
+        double discountAmount = grossAmount * discountPercent / 100;
+
+        // Calculate net amount
+        double netAmount = grossAmount + taxAmount - discountAmount;
+
+        System.out.println();
+        System.out.println("Order Details");
+        System.out.println();
+
+        System.out.println(
+            "Item Number\tDescription\tPrice\tQuantity\tTax %\tTax Amount\tDiscount %\tDiscount Amount\tNet Amount"
+        );
+
+        System.out.printf(
+            "%s\t\t%s\t\t$%.2f\t%d\t\t%.2f%%\t$%.2f\t\t%.2f%%\t\t$%.2f\t\t$%.2f%n",
+            itemNumber,
+            description,
+            itemPrice,
+            quantity,
+            taxPercent,
+            taxAmount,
+            discountPercent,
+            discountAmount,
+            netAmount
+        );
+
+        input.close();
+    }
+}
