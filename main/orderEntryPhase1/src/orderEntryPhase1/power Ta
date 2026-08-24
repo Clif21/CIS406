@@ -1,0 +1,44 @@
+import java.util.Scanner;
+
+public class SquaresAndCubes {
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Welcome to the Squares and Cubes table");
+        System.out.println();
+
+        String choice = "y";
+
+        while (choice.equalsIgnoreCase("y")) {
+
+            System.out.print("Enter an integer: ");
+            int number = input.nextInt();
+
+            String table = "";
+
+            table += "\nNumber\tSquared\tCubed\n";
+            table += "======\t=======\t=====\n";
+
+            for (int i = 1; i <= number; i++) {
+
+                int square = i * i;
+                int cube = i * i * i;
+
+                table += i + "\t" + square + "\t" + cube + "\n";
+            }
+
+            System.out.println(table);
+
+            System.out.print("Continue? (y/n): ");
+            choice = input.next();
+
+            System.out.println();
+        }
+
+        System.out.println("Bye!!");
+
+        input.close();
+    }
+}
