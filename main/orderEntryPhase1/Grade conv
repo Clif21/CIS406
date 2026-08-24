@@ -1,3 +1,5 @@
+//Don Wiclif Verne CIS406 OrderEntryPhase1
+
 import java.util.Scanner;
 
 public class LetterGradeConverter {
