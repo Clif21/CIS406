@@ -1,0 +1,84 @@
+//Don Wiclif Verne CIS406 Order Entry Phase3
+
+package orderEntryPhase3;
+
+import java.util.Scanner;
+
+public class OrderEntryPhase3 {
+
+    public static void main(String[] args) {
+        // TODO Auto-generated method stub
+        Scanner sc = new Scanner(System.in);
+
+        String choice = "y";
+
+        int totalLineItems = 0;
+        double totalGrossAmount = 0;
+        double totalTaxAmount = 0;
+        double totalDiscountAmount = 0;
+        double totalNetAmount = 0;
+
+        while (choice.equalsIgnoreCase("y")) {
+
+            System.out.print("Enter item number: ");
+            String itemNumber = sc.nextLine();
+
+            System.out.print("Enter item description: ");
+            String description = sc.nextLine();
+
+            System.out.print("Enter item price: ");
+            double price = sc.nextDouble();
+
+            System.out.print("Enter quantity ordered: ");
+            int quantity = sc.nextInt();
+
+            double grossAmount = price * quantity;
+
+            System.out.print("Enter tax percentage: ");
+            double taxPercent = sc.nextDouble();
+
+            double taxAmount = grossAmount * taxPercent / 100;
+
+            System.out.print("Enter discount percent: ");
+            double discountPercent = sc.nextDouble();
+
+            double discountAmount = grossAmount * discountPercent / 100;
+
+            double netAmount = grossAmount + taxAmount - discountAmount;
+
+            System.out.println();
+
+            System.out.printf("%-15s %-15s %-10s %-10s %-15s %-15s %-18s %-18s %-15s%n",
+                    "Item Number", "Description", "Price", "Quantity", "Tax Percent", "Tax Amount", "Discount Percent", "Discount Amount", "Net Amount");
+
+            System.out.printf("%-15s %-15s %-10.2f %-10d %-15.2f %-15.2f %-18.2f %-18.2f %-15.2f%n",
+                    itemNumber, description, price, quantity, taxPercent, taxAmount,
+                    discountPercent, discountAmount, netAmount);
+
+            totalLineItems++;
+            totalGrossAmount += grossAmount;
+            totalTaxAmount += taxAmount;
+            totalDiscountAmount += discountAmount;
+            totalNetAmount += netAmount;
+
+            System.out.println();
+            System.out.print("Continue? (y/n): ");
+            choice = sc.next();
+
+            sc.nextLine();
+            System.out.println();
+
+        }
+
+        System.out.println("Order Total");
+        System.out.println("-----------");
+        System.out.println("Total line items: " + totalLineItems);
+        System.out.printf("Total gross amount: %.2f%n", totalGrossAmount);
+        System.out.printf("Total tax amount: %.2f%n", totalTaxAmount);
+        System.out.printf("Total discount amount: %.2f%n", totalDiscountAmount);
+        System.out.printf("Total net amount: %.2f%n", totalNetAmount);
+
+        sc.close();
+    }
+
+}
