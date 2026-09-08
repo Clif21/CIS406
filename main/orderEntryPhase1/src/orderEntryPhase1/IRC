@@ -1,0 +1,52 @@
+import java.util.Scanner;
+
+public class InterestCalculator {
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Welcome to the Interest Calculator");
+        System.out.println();
+
+        String choice = "y";
+
+        while (choice.equalsIgnoreCase("y")) {
+
+            System.out.print("Enter loan amount: ");
+            double loanAmount = input.nextDouble();
+
+            System.out.print("Enter interest rate: ");
+            double interestRate = input.nextDouble();
+
+            // Convert percentage to decimal
+            double decimalRate = interestRate / 100;
+
+            // Call method to calculate interest
+            double interestAmount = calculateInterest(loanAmount, decimalRate);
+
+            System.out.println();
+
+            System.out.printf("Loan amount:       $%,.2f%n", loanAmount);
+            System.out.printf("Interest rate:     %s%%%n", interestRate);
+            System.out.printf("Interest:          $%,.2f%n", interestAmount);
+
+            System.out.println();
+            System.out.print("Continue? (y/n): ");
+            choice = input.next();
+
+            System.out.println();
+        }
+
+        System.out.println("Bye!!!");
+
+        input.close();
+    }
+
+    public static double calculateInterest(double loanAmount, double interestRate) {
+
+        double interestAmount = loanAmount * interestRate;
+
+        return interestAmount;
+    }
+}
