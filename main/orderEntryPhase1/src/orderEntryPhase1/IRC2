@@ -1,3 +1,5 @@
+//Don Wiclif Verne CIS406
+
 import java.util.Scanner;
 
 public class InterestCalculator {
