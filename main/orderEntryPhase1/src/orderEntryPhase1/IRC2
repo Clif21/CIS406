@@ -1,0 +1,88 @@
+import java.util.Scanner;
+
+public class InterestCalculator {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Welcome to the Interest Calculator");
+        System.out.println();
+
+        String choice = "y";
+
+        while (choice.equalsIgnoreCase("y")) {
+
+            // Get loan amount using numeric validation function
+            double loanAmount = getDouble(
+                    sc, "Enter loan amount: ");
+
+            // Get interest rate using numeric validation function
+            double interestRate = getDouble(
+                    sc, "Enter interest rate: ");
+
+            // Calculate interest
+            double interest = calculateInterest(
+                    loanAmount, interestRate);
+
+            System.out.printf("Loan amount:        $%,.2f%n",
+                    loanAmount);
+
+            System.out.printf("Interest rate:      %.1f%%%n",
+                    interestRate);
+
+            System.out.printf("Interest:           $%,.2f%n",
+                    interest);
+
+            System.out.println();
+            System.out.print("Continue? (y/n): ");
+            choice = sc.nextLine();
+
+            System.out.println();
+        }
+
+        System.out.println("Bye!!!");
+
+        sc.close();
+    }
+
+
+    // Function to enter and validate numeric data
+    public static double getDouble(
+            Scanner sc, String prompt) {
+
+        double number = 0;
+        boolean isValid = false;
+
+        while (!isValid) {
+
+            System.out.print(prompt);
+
+            try {
+
+                number = Double.parseDouble(
+                        sc.nextLine());
+
+                isValid = true;
+
+            } catch (NumberFormatException e) {
+
+                System.out.println(
+                        "Error! Invalid numeric value. Try again.");
+            }
+        }
+
+        return number;
+    }
+
+
+    // Function to calculate interest
+    public static double calculateInterest(
+            double loanAmount, double interestRate) {
+
+        double interest =
+                loanAmount * (interestRate / 100);
+
+        return interest;
+    }
+}
