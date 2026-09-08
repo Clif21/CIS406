@@ -1,0 +1,41 @@
+import java.util.Scanner;
+
+public class TipCalculator {
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Tip Calculator");
+        System.out.println();
+
+        String choice = "y";
+
+        while (choice.equalsIgnoreCase("y")) {
+
+            System.out.print("Cost of meal: ");
+            double mealCost = input.nextDouble();
+
+            System.out.println();
+
+            // Calculate tips from 15% to 25%
+            for (double tipPercent = 0.15; tipPercent <= 0.25; tipPercent += 0.05) {
+
+                double tipAmount = mealCost * tipPercent;
+                double totalAmount = mealCost + tipAmount;
+
+                System.out.printf("%.0f%%%n", tipPercent * 100);
+                System.out.printf("Tip amount:    $%.2f%n", tipAmount);
+                System.out.printf("Total amount:  $%.2f%n", totalAmount);
+            }
+
+            System.out.print("Continue? (y/n): ");
+            choice = input.next();
+
+        }
+
+        System.out.println("Bye!!!");
+
+        input.close();
+    }
+}
