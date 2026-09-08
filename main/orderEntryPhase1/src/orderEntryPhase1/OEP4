@@ -1,0 +1,142 @@
+package orderEntryPhase4;
+
+import java.util.Scanner;
+
+public class OrderEntryPhase4 {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Invoice string
+        String table = "";
+
+        // Get invoice information
+        System.out.print("Enter invoice date: ");
+        String invoiceDate = sc.nextLine();
+
+        table += "Invoice Date: " + invoiceDate + "\n\n";
+
+        System.out.print("Enter customer name: ");
+        String customerName = sc.nextLine();
+
+        System.out.print("Enter customer street address: ");
+        String address = sc.nextLine();
+
+        System.out.print("Enter customer city: ");
+        String city = sc.nextLine();
+
+        System.out.print("Enter customer state: ");
+        String state = sc.nextLine();
+
+        System.out.print("Enter customer zip code: ");
+        String zip = sc.nextLine();
+
+        // Add customer information to invoice
+        table += "Customer: " + customerName + "\n";
+        table += address + "\n";
+        table += city + ", " + state + " " + zip + "\n\n";
+
+        // Column headings
+        table += "Item Number\tDescription\tPrice\tQuantity\tTax Percent\tTax Amount\tDiscount Percent\tDiscount Amount\tNet Amount\n";
+
+        String choice = "y";
+
+        int totalLineItems = 0;
+        double totalGrossAmount = 0;
+        double totalTaxAmount = 0;
+        double totalDiscountAmount = 0;
+        double totalNetAmount = 0;
+
+        while (choice.equalsIgnoreCase("y")) {
+
+            System.out.println();
+
+            System.out.print("Enter item number: ");
+            String itemNumber = sc.nextLine();
+
+            System.out.print("Enter item description: ");
+            String description = sc.nextLine();
+
+            System.out.print("Enter item price: ");
+            double price = sc.nextDouble();
+
+            System.out.print("Enter quantity ordered: ");
+            int quantity = sc.nextInt();
+
+            // Calculate gross amount
+            double grossAmount = price * quantity;
+
+            System.out.print("Enter tax percentage: ");
+            double taxPercent = sc.nextDouble();
+
+            // Calculate tax
+            double taxAmount = grossAmount * taxPercent / 100;
+
+            System.out.print("Enter discount percent: ");
+            double discountPercent = sc.nextDouble();
+
+            // Calculate discount
+            double discountAmount = grossAmount * discountPercent / 100;
+
+            // Calculate net amount
+            double netAmount =
+                    grossAmount + taxAmount - discountAmount;
+
+            // Add item to invoice
+            table += String.format(
+                    "%s\t%s\t%.2f\t%d\t%.2f\t%.2f\t%.2f\t%.2f\t%.2f%n",
+                    itemNumber,
+                    description,
+                    price,
+                    quantity,
+                    taxPercent,
+                    taxAmount,
+                    discountPercent,
+                    discountAmount,
+                    netAmount
+            );
+
+            // Accumulate totals
+            totalLineItems++;
+            totalGrossAmount += grossAmount;
+            totalTaxAmount += taxAmount;
+            totalDiscountAmount += discountAmount;
+            totalNetAmount += netAmount;
+
+            System.out.println();
+            System.out.print("Continue? (y/n): ");
+            choice = sc.next();
+
+            sc.nextLine();
+        }
+
+        // Add totals to invoice
+        table += "\n";
+        table += "Invoice Totals\n";
+        table += "--------------\n";
+        table += "Total line items: " + totalLineItems + "\n";
+        table += String.format(
+                "Total gross amount: %.2f%n",
+                totalGrossAmount
+        );
+        table += String.format(
+                "Total tax amount: %.2f%n",
+                totalTaxAmount
+        );
+        table += String.format(
+                "Total discount amount: %.2f%n",
+                totalDiscountAmount
+        );
+        table += String.format(
+                "Total net amount: %.2f%n",
+                totalNetAmount
+        );
+
+        // Display invoice
+        System.out.println();
+        System.out.println(table);
+
+        sc.close();
+    }
+}
