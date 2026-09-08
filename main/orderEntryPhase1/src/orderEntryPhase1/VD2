@@ -1,0 +1,160 @@
+import java.util.Scanner;
+
+public class VacationDiary {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        String table = "";
+
+        table += "============================================================\n";
+        table += "===================== Vacation Diary =======================\n";
+        table += "Date\t\tCity\t\tCountry\t\tDays\tMode\n";
+        table += "========\t========\t========\t====\t========\n";
+
+        while (true) {
+
+            String date = getDate(sc);
+
+            if (date.equalsIgnoreCase("end")) {
+                break;
+            }
+
+            System.out.print("Enter City Visited: ");
+            String city = sc.nextLine();
+            city = formatText(city);
+
+            System.out.print("Enter Country Visited: ");
+            String country = sc.nextLine();
+            country = formatText(country);
+
+            int days = getDays(sc);
+
+            String travel = getTravelMode(sc);
+
+            table += date + "\t"
+                    + city + "\t"
+                    + country + "\t"
+                    + days + "\t"
+                    + travel + "\n";
+        }
+
+        table += "============================================================\n";
+
+        System.out.println();
+        System.out.println(table);
+
+        System.out.println("Bye!!!");
+
+        sc.close();
+    }
+
+    public static String getDate(Scanner sc) {
+
+        while (true) {
+
+            System.out.print(
+                "Enter Date Vacation Started (mmddyyyy) or End to quit: ");
+
+            String date = sc.nextLine();
+
+            if (date.equalsIgnoreCase("end")) {
+                return "end";
+            }
+
+            if (date.length() == 8) {
+
+                try {
+
+                    Long.parseLong(date);
+
+                    String month = date.substring(0, 2);
+                    String day = date.substring(2, 4);
+                    String year = date.substring(4, 8);
+
+                    return month + "/" + day + "/" + year;
+
+                } catch (NumberFormatException e) {
+
+                    System.out.println(
+                        "Error! Date must contain numbers only.");
+                }
+
+            } else {
+
+                System.out.println(
+                    "Error! Date must be entered as mmddyyyy.");
+            }
+        }
+    }
+
+    public static int getDays(Scanner sc) {
+
+        while (true) {
+
+            System.out.print("Enter number of days: ");
+            String entry = sc.nextLine();
+
+            try {
+
+                int days = Integer.parseInt(entry);
+
+                if (days >= 1 && days <= 30) {
+                    return days;
+                } else {
+                    System.out.println(
+                        "Error! Number of days must be between 1 and 30.");
+                }
+
+            } catch (NumberFormatException e) {
+
+                System.out.println(
+                    "Error! Enter a valid number.");
+            }
+        }
+    }
+
+
+    public static String formatText(String text) {
+
+        if (text.length() > 15) {
+
+            text = text.substring(0, 15);
+
+        } else {
+
+            while (text.length() < 15) {
+                text += " ";
+            }
+        }
+
+        return text;
+    }
+
+
+    public static String getTravelMode(Scanner sc) {
+
+        while (true) {
+
+            System.out.print(
+                "Enter Mode of Travel (car, airplane, ship, train, bus): ");
+
+            String travel = sc.nextLine();
+
+            if (travel.equalsIgnoreCase("car")
+                    || travel.equalsIgnoreCase("airplane")
+                    || travel.equalsIgnoreCase("ship")
+                    || travel.equalsIgnoreCase("train")
+                    || travel.equalsIgnoreCase("bus")) {
+
+                return travel.toLowerCase();
+
+            } else {
+
+                System.out.println(
+                    "Error! Enter car, airplane, ship, train, or bus.");
+            }
+        }
+    }
+}
